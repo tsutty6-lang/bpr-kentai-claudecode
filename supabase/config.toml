@@ -1,0 +1,15 @@
+# Supabase CLI の設定（必要な部分だけ）
+project_id = "hitokoto-nikki"
+
+[functions.ai-comment]
+verify_jwt = true
+
+[functions.create-checkout]
+verify_jwt = true
+
+[functions.create-portal]
+verify_jwt = true
+
+# Stripe からの Webhook は Supabase の JWT を持たないので、署名で検証する
+[functions.stripe-webhook]
+verify_jwt = false
